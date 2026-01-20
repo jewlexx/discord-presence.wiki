@@ -1,1 +1,3 @@
----
+Discord's rate limits are complicated and largely undocumented. [Official sources](https://github.com/jewlexx/discord-presence/pull/154#issuecomment-3733239371) say that Discord's client implements a rate limiter of 1 request every 15 seconds, but this is very easily provably false, and the true rate limits are far more complex.
+
+As such, this library by default does not impose any rate limits and leaves any rate limiting up to Discord, however, should you choose to only send an update when Discord would like, @isitreallyalive [implemented an internal rate limiter](https://github.com/jewlexx/discord-presence/pull/154), in order to better comply with Discord's standards. This can be accessed via the `queue_activity` method instead of the `set_activity` method.
